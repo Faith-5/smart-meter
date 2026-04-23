@@ -1,0 +1,12 @@
+[theme]
+base="light"
+primaryColor="#3B82F6"
+backgroundColor="#F1F5F9"
+secondaryBackgroundColor="#E2E8F0"
+textColor="#1E293B"
+font="sans serif"
+
+[server]
+headless = true
+enableCORS = false
+port = 10000

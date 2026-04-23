@@ -1,0 +1,47 @@
+{
+  "Moving Average": {
+    "model": "Moving Average",
+    "MAE": 1.4498,
+    "RMSE": 1.7202,
+    "R2": -0.0047,
+    "MAPE": 750480253.1097,
+    "Inference_ms": 0.0,
+    "Model_KB": 0.01
+  },
+  "Linear Regression": {
+    "model": "Linear Regression",
+    "MAE": 0.6069,
+    "RMSE": 0.8226,
+    "R2": 0.7702,
+    "MAPE": 220239036.2642,
+    "Inference_ms": 0.0,
+    "Model_KB": 0.93
+  },
+  "ARIMA": {
+    "model": "ARIMA",
+    "MAE": 0.1646,
+    "RMSE": 0.2125,
+    "R2": -0.0177,
+    "MAPE": 7.6109,
+    "Inference_ms": 0.1266,
+    "Model_KB": 1850.66
+  },
+  "Random Forest": {
+    "model": "Random Forest",
+    "MAE": 0.4217,
+    "RMSE": 0.5546,
+    "R2": 0.8956,
+    "MAPE": 45953207.9431,
+    "Inference_ms": 0.0914,
+    "Model_KB": 48115.66
+  },
+  "LSTM": {
+    "model": "LSTM",
+    "MAE": 0.6696,
+    "RMSE": 0.994,
+    "R2": 0.6638,
+    "MAPE": 754415869.2487,
+    "Inference_ms": 0.9532,
+    "Model_KB": 459.79
+  }
+}

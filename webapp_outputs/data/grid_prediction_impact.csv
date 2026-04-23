@@ -1,0 +1,4 @@
+Grid_Status,Mean_Error,Std_Error,Count
+Blackout,0.1382,0.1559,74
+Load Shedding,0.108,0.1279,117
+Normal,0.4501,0.3616,2034

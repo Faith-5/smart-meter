@@ -1,0 +1,10 @@
+{
+  "best_overall": "Linear Regression",
+  "best_mobile": "Linear Regression",
+  "winner_metrics": {
+    "MAE": 0.6069,
+    "RMSE": 0.8226,
+    "R2": 0.7702,
+    "MAPE": 220239036.2642
+  }
+}

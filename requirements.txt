@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+seaborn
+statsmodels
+scikit-learn
+tensorflow
+joblib
+streamlit
+plotly
+groq
+python-dotenv
