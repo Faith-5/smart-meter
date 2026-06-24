@@ -37,141 +37,213 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── Custom CSS (Cool Light Aesthetic) ─────────────────────────────────────────
+# ── Custom CSS (Cool Dark Aesthetic) ─────────────────────────────────────────
 st.markdown("""
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&display=swap');
 
-  html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; color: #1E293B; }
+  html, body, [class*="css"] { font-family: 'Inter', sans-serif; color: #E5E7EB; background: #020617; }
+  .stApp, .block-container { background: transparent !important; }
+  .css-18e3th9 { padding-top: 1.8rem !important; }
 
-  /* ── main area and blocks ── */
-  .block-container { padding-top: 1.8rem !important; }
-
-  /* ── page header ── */
+  /* ── main page header ── */
   .page-header {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-top: 4px solid #3B82F6;
-    border-radius: 12px;
+    background: linear-gradient(135deg, #041619 0%, #061b24 100%);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    border-top: 4px solid #10B981;
+    border-radius: 18px;
     padding: 2rem 2.4rem;
     margin-bottom: 1.8rem;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 14px 40px rgba(16, 185, 129, 0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: 1.6rem;
+    right: 2.4rem;
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    background: rgba(16, 185, 129, 0.15);
+    filter: blur(12px);
   }
   .page-header h1 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 1.85rem;
-    color: #0F172A;
-    margin: 0 0 0.3rem 0;
-    letter-spacing: -0.01em;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 2rem;
+    color: #D1FAE5;
+    margin: 0 0 0.35rem 0;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    text-transform: uppercase;
   }
-  .page-header p { color: #64748B; font-size: 0.95rem; margin: 0; }
+  .page-header p {
+    color: #94A3B8;
+    font-size: 0.98rem;
+    margin: 0;
+    max-width: 760px;
+  }
 
-  /* ── metric cards ── */
+  /* ── logo helper ── */
+  .sidebar-logo {
+    display: block;
+    margin: 0 auto 0.9rem auto;
+    border-radius: 18px;
+    width: 110px;
+    object-fit: contain;
+  }
+  .sidebar-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #D1FAE5;
+    letter-spacing: 0.16em;
+    margin-top: 0.35rem;
+  }
+  .sidebar-subtitle {
+    font-size: 0.78rem;
+    color: #94A3B8;
+  }
+
+  section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #030b10 0%, #04161f 100%) !important;
+    color: #D1FAE5 !important;
+  }
+  section[data-testid="stSidebar"] hr {
+    border-color: rgba(16, 185, 129, 0.28) !important;
+  }
+  section[data-testid="stSidebar"] .css-1lcbmhc, section[data-testid="stSidebar"] .css-1v0mbdj {
+    background-color: transparent !important;
+  }
+  section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] textarea, section[data-testid="stSidebar"] select, section[data-testid="stSidebar"] button,
+  section[data-testid="stSidebar"] div, section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] span, section[data-testid="stSidebar"] p {
+    color: #D1FAE5 !important;
+  }
+  section[data-testid="stSidebar"] button, section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select, section[data-testid="stSidebar"] textarea {
+    background: rgba(10, 25, 35, 0.88) !important;
+    border-color: rgba(16, 185, 129, 0.22) !important;
+  }
+
+  /* ── cards and panels ── */
   .metric-card {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 12px;
+    background: rgba(5, 14, 23, 0.95);
+    border: 1px solid rgba(16, 185, 129, 0.16);
+    border-radius: 16px;
     padding: 1.4rem 1.4rem;
     text-align: center;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.06);
   }
-  .metric-card:hover { border-color: #60A5FA; box-shadow: 0 6px 12px rgba(15, 23, 42, 0.05); transform: translateY(-2px); }
+  .metric-card:hover { border-color: #22c55e; box-shadow: 0 18px 32px rgba(16, 185, 129, 0.18); transform: translateY(-3px); }
   .metric-card .value {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.9rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.95rem;
     font-weight: 800;
-    color: #3B82F6;
-    line-height: 1.1;
+    color: #A7F3D0;
+    line-height: 1.05;
   }
   .metric-card .label {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Inter', sans-serif;
     font-size: 0.72rem;
-    color: #475569;
+    color: #94A3B8;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    margin-top: 0.3rem;
+    margin-top: 0.45rem;
   }
-  .metric-card .sub { font-size: 0.78rem; color: #94A3B8; margin-top: 0.15rem; }
+  .metric-card .sub { font-size: 0.78rem; color: #A7F3D0; margin-top: 0.2rem; }
 
   /* ── section title ── */
   .section-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.1rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.06rem;
     font-weight: 700;
-    color: #0F172A;
+    color: #D1FAE5;
     margin: 0.5rem 0 1rem 0;
     padding-left: 0.8rem;
-    border-left: 4px solid #3B82F6;
+    border-left: 4px solid #10B981;
   }
 
   /* ── finding item ── */
   .finding {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 10px;
+    background: rgba(5, 14, 23, 0.96);
+    border: 1px solid rgba(16, 185, 129, 0.14);
+    border-radius: 14px;
     padding: 1rem 1.2rem;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.9rem;
     display: flex;
     gap: 0.9rem;
     align-items: flex-start;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 12px 24px rgba(16, 185, 129, 0.08);
   }
   .finding .num {
-    font-family: 'DM Mono', monospace;
-    color: #3B82F6;
-    background: #EFF6FF;
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.8rem;
+    font-family: 'Orbitron', sans-serif;
+    color: #10B981;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.22rem 0.6rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.82rem;
     flex-shrink: 0;
   }
-  .finding p { margin: 0; color: #334155; font-size: 0.9rem; line-height: 1.55; }
+  .finding p { margin: 0; color: #E5E7EB; font-size: 0.92rem; line-height: 1.65; }
 
   /* ── info box ── */
   .info-box {
-    background: #EFF6FF;
-    border-left: 3px solid #3B82F6;
-    border-radius: 0 8px 8px 0;
-    padding: 0.9rem 1.1rem;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(5, 14, 23, 0.95));
+    border-left: 3px solid #10B981;
+    border-radius: 0 16px 16px 0;
+    padding: 1rem 1.1rem;
     margin-bottom: 1rem;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.08);
   }
-  .info-box p { margin: 0; color: #1E293B; font-size: 0.87rem; line-height: 1.6; }
+  .info-box p { margin: 0; color: #D1FAE5; font-size: 0.92rem; line-height: 1.65; }
+
+  .dialog-box {
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), rgba(5, 14, 23, 0.96));
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.12);
+    animation: pulseGlow 6s ease-in-out infinite;
+  }
+  .dialog-box p { margin: 0; color: #D1FAE5; font-size: 0.93rem; line-height: 1.65; }
+  @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.08); } 50% { box-shadow: 0 0 28px rgba(16, 185, 129, 0.18); } }
 
   /* ── model rank cards ── */
   .model-rank-card {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 10px;
+    background: rgba(5, 14, 23, 0.95);
+    border: 1px solid rgba(16, 185, 129, 0.14);
+    border-radius: 14px;
     padding: 1.1rem 1.3rem;
     margin-bottom: 0.7rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.08);
   }
-  .model-rank-card.top { border-color: #FBBF24; background: #FFFBEB; }
+  .model-rank-card.top { border-color: #10B981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 14, 23, 0.94)); }
   .model-rank-card .model-name {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Orbitron', sans-serif;
     font-weight: 700;
     font-size: 1rem;
-    color: #0F172A;
+    color: #D1FAE5;
   }
-  .model-rank-card.top .model-name { color: #B45309; }
+  .model-rank-card.top .model-name { color: #A7F3D0; }
 
   /* ── badge colors per model ── */
   .badge {
     display: inline-block;
     border-radius: 14px;
-    padding: 0.2rem 0.7rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
   }
-  .badge-ma     { background:#DBEAFE; color:#1D4ED8; border:1px solid #BFDBFE; }
-  .badge-lr     { background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; }
-  .badge-arima  { background:#F3E8FF; color:#6B21A8; border:1px solid #E9D5FF; }
-  .badge-rf     { background:#DCFCE7; color:#15803D; border:1px solid #BBF7D0; }
-  .badge-lstm   { background:#FFEDD5; color:#C2410C; border:1px solid #FED7AA; }
+  .badge-ma     { background: rgba(16, 185, 129, 0.12); color: #D9F99D; border:1px solid rgba(16, 185, 129, 0.28); }
+  .badge-lr     { background: rgba(52, 211, 153, 0.12); color: #A7F3D0; border:1px solid rgba(52, 211, 153, 0.28); }
+  .badge-arima  { background: rgba(16, 185, 129, 0.1); color: #A7F3D0; border:1px solid rgba(16, 185, 129, 0.2); }
+  .badge-rf     { background: rgba(16, 185, 129, 0.18); color: #D1FAE5; border:1px solid rgba(16, 185, 129, 0.35); }
+  .badge-lstm   { background: rgba(16, 185, 129, 0.08); color: #D1FAE5; border:1px solid rgba(16, 185, 129, 0.22); }
 
   /* ── plotly background transparent ── */
   .js-plotly-plot .plotly { background: transparent !important; }
@@ -186,11 +258,11 @@ st.markdown("""
 PLOT_LAYOUT = dict(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(family="DM Sans, sans-serif", color="#334155", size=11),
+    font=dict(family="Inter, sans-serif", color="#D1FAE5", size=11),
     margin=dict(l=40, r=20, t=40, b=40),
 )
-X_AXIS_LAYOUT = dict(gridcolor="#E2E8F0", linecolor="#CBD5E1", tickcolor="#CBD5E1")
-Y_AXIS_LAYOUT = dict(gridcolor="#E2E8F0", linecolor="#CBD5E1", tickcolor="#CBD5E1")
+X_AXIS_LAYOUT = dict(gridcolor="rgba(16, 185, 129, 0.12)", linecolor="#2F4F4F", tickcolor="#A7F3D0")
+Y_AXIS_LAYOUT = dict(gridcolor="rgba(16, 185, 129, 0.12)", linecolor="#2F4F4F", tickcolor="#A7F3D0")
 
 MODEL_COLORS = {
     "Moving Average": "#3B82F6", "Linear Regression": "#EF4444", 
@@ -254,11 +326,11 @@ def load_ml_model(model_name):
 
 # ── Sidebar ────────────────────────────────────────────────────────────────────
 with st.sidebar:
+    st.image("logo.jpeg", width=110)
     st.markdown("""
-    <div style="text-align: center; padding: 1rem 0; border-bottom: 1px solid #CBD5E1; margin-bottom: 1.2rem;">
-      <div style="font-size: 2.2rem;">⚡</div>
-      <div style="font-family:'Syne',sans-serif; font-size:0.9rem; font-weight:800; color:#0F172A; margin-top:0.5rem; letter-spacing:0.05em;">SMARTMETER AKURE</div>
-      <div style="font-size:0.7rem; color:#64748B;">FUTA Final Year Project</div>
+    <div style="text-align: center; padding: 0.25rem 0 1rem 0; border-bottom: 1px solid rgba(16, 185, 129, 0.2); margin-bottom: 1.2rem;">
+      <div class="sidebar-brand">SMARTMETER AKURE</div>
+      <div class="sidebar-subtitle">FUTA Final Year Project</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -267,9 +339,9 @@ with st.sidebar:
         label_visibility="collapsed"
     )
 
-    st.markdown("<hr style='border-color:#CBD5E1;margin:1.2rem 0'>", unsafe_allow_html=True)
+    st.markdown("<hr style='border-color:rgba(16, 185, 129, 0.32);margin:1.2rem 0'>", unsafe_allow_html=True)
     st.markdown("""
-    <div style='font-family:"DM Mono",monospace; font-size:0.75rem; color:#475569; padding:0 0.5rem; line-height:1.6;'>
+    <div style='font-family:"Inter",sans-serif; font-size:0.75rem; color:#D1FAE5; padding:0 0.5rem; line-height:1.8;'>
       <div>📍 Akure, Nigeria</div>
       <div>📅 Jan 2024 – Sep 2025</div>
       <div>📊 15,000 hourly readings</div>
@@ -284,8 +356,8 @@ with st.sidebar:
 if page == "Overview":
     st.markdown("""
     <div class="page-header">
-      <h1>⚡ Low-Complexity Models for Smart Electricity Prediction</h1>
-      <p>Using Nigerian Smart Meter Data · Federal University of Technology Akure (FUTA)</p>
+      <h1>Low-Complexity Smart Grid Intelligence</h1>
+      <p>Akure smart meter forecasting with a slick green and black aesthetic.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -346,9 +418,9 @@ if page == "Overview":
         ]
         for icon, label, model, cls in recs:
             st.markdown(f"""
-            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem; background:#FFFFFF; padding:0.5rem 1rem; border-radius:8px; border:1px solid #CBD5E1;">
+            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem; background:rgba(5, 14, 23, 0.96); padding:0.5rem 1rem; border-radius:12px; border:1px solid rgba(16, 185, 129, 0.16);">
               <span style="font-size:1.1rem">{icon}</span>
-              <span style="color:#475569;font-size:0.85rem;font-weight:500;flex:1">{label}</span>
+              <span style="color:#D1FAE5;font-size:0.85rem;font-weight:500;flex:1">{label}</span>
               <span class="badge {cls}">{model}</span>
             </div>""", unsafe_allow_html=True)
 
@@ -360,7 +432,7 @@ if page == "Overview":
         clrs =["#10B981","#F59E0B","#EF4444"]
         fig2 = go.Figure(go.Pie(
             labels=list(grid_cnt.keys()), values=list(grid_cnt.values()), hole=0.6,
-            marker=dict(colors=clrs, line=dict(color="#FFFFFF", width=2)), textinfo="percent+label", textfont=dict(size=10, color="#1E293B"),
+            marker=dict(colors=clrs, line=dict(color="#FFFFFF", width=2)), textinfo="percent+label", textfont=dict(size=10, color="#D1FAE5"),
             hovertemplate="<b>%{label}</b><br>%{value:,} readings (%{percent})<extra></extra>",
         ))
         fig2.update_layout(**PLOT_LAYOUT, height=260, showlegend=False, annotations=[dict(text="Grid<br>Status", x=0.5, y=0.5, font=dict(size=11, color="#64748B"), showarrow=False)])
@@ -378,7 +450,7 @@ if page == "Overview":
             fig3.update_yaxes(**Y_AXIS_LAYOUT)
             st.plotly_chart(fig3, use_container_width=True)
         else:
-            st.info("Run the notebook to generate daily_aggregated.csv")
+            st.markdown('<div class="dialog-box"><p>Run the notebook to generate <strong>daily_aggregated.csv</strong> and unlock the live consumption trend.</p></div>', unsafe_allow_html=True)
 
 # ╔═══════════════════════════════════════════════════════════╗
 # ║  PAGE: DATA EXPLORER                                      ║
@@ -429,7 +501,7 @@ elif page == "Data Explorer":
                 fig.update_layout(**PLOT_LAYOUT, height=350, xaxis_title="Hour of Day", yaxis_title="")
                 st.plotly_chart(fig, use_container_width=True)
             except Exception:
-                st.info("Heatmap format mismatch.")
+                st.markdown('<div class="dialog-box"><p>Heatmap format mismatch — refresh the data or re-run preprocessing to restore the chart.</p></div>', unsafe_allow_html=True)
 
     with tab3:
         st.markdown('<div class="section-title">Grid Status Analysis</div>', unsafe_allow_html=True)
@@ -439,7 +511,7 @@ elif page == "Data Explorer":
             total = sum(grid_cnt.values())
             fig = go.Figure(go.Bar(
                 x=list(grid_cnt.keys()), y=list(grid_cnt.values()), marker=dict(color=clrs, line=dict(color="#FFFFFF", width=1)),
-                text=[f"{v/total*100:.1f}%" for v in grid_cnt.values()], textposition="outside", textfont=dict(color="#475569", size=11), hovertemplate="%{x}<br>%{y:,} readings (%{text})<extra></extra>",
+                text=[f"{v/total*100:.1f}%" for v in grid_cnt.values()], textposition="outside", textfont=dict(color="#D1FAE5", size=11), hovertemplate="%{x}<br>%{y:,} readings (%{text})<extra></extra>",
             ))
             fig.update_layout(**PLOT_LAYOUT, height=300, yaxis_title="Count", title=dict(text="Readings per Grid Status", font=dict(size=12,color="#64748B"),x=0))
             fig.update_xaxes(**X_AXIS_LAYOUT)
@@ -463,11 +535,11 @@ elif page == "Data Explorer":
         col1, col2 = st.columns(2)
         with col1:
             for k, v in[("ADF Statistic", f"{adf.get('ADF Statistic',-20.29):.4f}"), ("p-value", f"{adf.get('p-value',0.0):.6f}"), ("Critical 1%", f"{adf.get('Critical 1%',-3.43):.4f}"), ("Critical 5%", f"{adf.get('Critical 5%',-2.86):.4f}")]:
-                st.markdown(f'<div style="display:flex;justify-content:space-between;padding:0.45rem 0.7rem;border-bottom:1px solid #E2E8F0;"><span style="color:#64748B;font-family:\'DM Mono\',monospace;font-size:0.8rem">{k}</span><span style="color:#2563EB;font-family:\'DM Mono\',monospace;font-size:0.8rem;font-weight:600;">{v}</span></div>', unsafe_allow_html=True)
+                st.markdown(f'<div style="display:flex;justify-content:space-between;padding:0.45rem 0.7rem;border-bottom:1px solid rgba(167, 243, 208, 0.18);"><span style="color:#94A3B8;font-family:\'Inter\',sans-serif;font-size:0.8rem">{k}</span><span style="color:#D1FAE5;font-family:\'Inter\',sans-serif;font-size:0.8rem;font-weight:600;">{v}</span></div>', unsafe_allow_html=True)
         with col2:
             verdict = "✅ STATIONARY" if adf.get("p-value",0) < 0.05 else "⚠️ NON-STATIONARY"
             color = "#10B981" if "✅" in verdict else "#F59E0B"
-            st.markdown(f'<div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:1.5rem;text-align:center;margin-top:1rem;"><div style="font-family:\'Syne\',sans-serif;font-size:1.4rem;font-weight:800;color:{color}">{verdict}</div><div style="color:#64748B;font-size:0.82rem;margin-top:0.5rem">p-value = {adf.get("p-value",0.0):.6f} (threshold: 0.05)</div></div>', unsafe_allow_html=True)
+            st.markdown(f'<div style="background:linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(5, 14, 23, 0.96));border:1px solid rgba(16, 185, 129, 0.24);border-radius:14px;padding:1.5rem;text-align:center;margin-top:1rem;"><div style="font-family:\'Orbitron\',sans-serif;font-size:1.4rem;font-weight:800;color:{color}">{verdict}</div><div style="color:#D1FAE5;font-size:0.82rem;margin-top:0.5rem">p-value = {adf.get("p-value",0.0):.6f} (threshold: 0.05)</div></div>', unsafe_allow_html=True)
 
         st.markdown("<br><div class='section-title'>Descriptive Statistics — Power_kWh</div>", unsafe_allow_html=True)
         stats = {"Count": "15,000", "Mean": "2.3014 kWh", "Std": "1.7207 kWh", "Min": "0.0000 kWh", "25%": "0.7920 kWh", "Median": "2.0510 kWh", "75%": "3.5242 kWh", "Max": "6.4210 kWh"}
@@ -560,8 +632,8 @@ elif page == "Model Comparison":
 
     with tab1:
         fig = make_subplots(rows=1, cols=2, subplot_titles=["Mean Absolute Error (MAE)", "Root Mean Squared Error (RMSE)"])
-        fig.add_trace(go.Bar(x=MODEL_NAMES, y=maes, marker=dict(color=clrs, opacity=0.9), text=[f"{v:.4f}" for v in maes], textposition="outside", textfont=dict(size=10,color="#475569"), hovertemplate="%{x}<br>MAE: %{y:.4f}<extra></extra>"), row=1, col=1)
-        fig.add_trace(go.Bar(x=MODEL_NAMES, y=rmses, marker=dict(color=clrs, opacity=0.9), text=[f"{v:.4f}" for v in rmses], textposition="outside", textfont=dict(size=10,color="#475569"), hovertemplate="%{x}<br>RMSE: %{y:.4f}<extra></extra>"), row=1, col=2)
+        fig.add_trace(go.Bar(x=MODEL_NAMES, y=maes, marker=dict(color=clrs, opacity=0.9), text=[f"{v:.4f}" for v in maes], textposition="outside", textfont=dict(size=10,color="#D1FAE5"), hovertemplate="%{x}<br>MAE: %{y:.4f}<extra></extra>"), row=1, col=1)
+        fig.add_trace(go.Bar(x=MODEL_NAMES, y=rmses, marker=dict(color=clrs, opacity=0.9), text=[f"{v:.4f}" for v in rmses], textposition="outside", textfont=dict(size=10,color="#D1FAE5"), hovertemplate="%{x}<br>RMSE: %{y:.4f}<extra></extra>"), row=1, col=2)
         fig.update_layout(**PLOT_LAYOUT, height=360, showlegend=False)
         fig.update_xaxes(**X_AXIS_LAYOUT, tickangle=-20)
         fig.update_yaxes(**Y_AXIS_LAYOUT)
@@ -569,7 +641,7 @@ elif page == "Model Comparison":
         st.markdown('<div class="info-box"><p><strong>ARIMA</strong> achieves the lowest raw MAE and RMSE, but has a negative R² indicating it fails to capture variance structure beyond local auto-correlation. Its large serialized size also makes it unsuitable for mobile.</p></div>', unsafe_allow_html=True)
 
     with tab2:
-        fig2 = go.Figure(go.Bar(x=MODEL_NAMES, y=r2s, marker=dict(color=[("#10B981" if v>0.8 else "#F59E0B" if v>0.5 else "#EF4444") for v in r2s], opacity=0.9), text=[f"{v:.4f}" for v in r2s], textposition="outside", textfont=dict(size=11,color="#475569"), hovertemplate="%{x}<br>R²: %{y:.4f}<extra></extra>"))
+        fig2 = go.Figure(go.Bar(x=MODEL_NAMES, y=r2s, marker=dict(color=[("#10B981" if v>0.8 else "#F59E0B" if v>0.5 else "#EF4444") for v in r2s], opacity=0.9), text=[f"{v:.4f}" for v in r2s], textposition="outside", textfont=dict(size=11,color="#D1FAE5"), hovertemplate="%{x}<br>R²: %{y:.4f}<extra></extra>"))
         fig2.add_hline(y=0, line=dict(color="#94A3B8", dash="dash", width=1))
         fig2.add_hline(y=0.8, line=dict(color="#10B981", dash="dot", width=1.5), annotation_text="R²=0.8 threshold", annotation_position="right", annotation_font=dict(color="#10B981", size=10))
         fig2.update_layout(**PLOT_LAYOUT, height=340, yaxis_title="R² Score", title=dict(text="R² Score by Model (positive = variance explained)", font=dict(size=12,color="#64748B"),x=0))
@@ -614,23 +686,18 @@ elif page == "Mobile Deployment":
         fig = go.Figure()
         for nm, vals in radar_data.items():
             fig.add_trace(go.Scatterpolar(r=vals+[vals[0]], theta=categories+[categories[0]], fill="toself", fillcolor=POLAR_COLORS[nm], line=dict(color=MODEL_COLORS[nm], width=1.8), name=nm, hovertemplate=f"<b>{nm}</b><br>%{{theta}}: %{{r}}/5<extra></extra>"))
-        fig.update_layout(**PLOT_LAYOUT, polar=dict(bgcolor="rgba(0,0,0,0)", radialaxis=dict(visible=True, range=[0,5], tickfont=dict(color="#64748B",size=9), gridcolor="#E2E8F0", linecolor="#CBD5E1"), angularaxis=dict(tickfont=dict(color="#334155",size=10), linecolor="#CBD5E1", gridcolor="#E2E8F0")), height=380)
+        fig.update_layout(**PLOT_LAYOUT, polar=dict(bgcolor="rgba(0,0,0,0)", radialaxis=dict(visible=True, range=[0,5], tickfont=dict(color="#A7F3D0",size=9), gridcolor="#2F4F4F", linecolor="#2F4F4F"), angularaxis=dict(tickfont=dict(color="#A7F3D0",size=10), linecolor="#2F4F4F", gridcolor="#2F4F4F")), height=380)
         st.plotly_chart(fig, use_container_width=True)
 
     with col2:
         st.markdown('<div class="section-title">Size Comparison</div>', unsafe_allow_html=True)
-        fig2 = go.Figure(go.Bar(x=[metrics[n]["Model_KB"] for n in MODEL_NAMES], y=MODEL_NAMES, orientation="h", marker=dict(color=[MODEL_COLORS[n] for n in MODEL_NAMES], opacity=0.85), text=[f"{metrics[n]['Model_KB']:.0f} KB" for n in MODEL_NAMES], textposition="outside", textfont=dict(size=10,color="#475569"), hovertemplate="%{y}<br>%{x:.0f} KB<extra></extra>"))
+        fig2 = go.Figure(go.Bar(x=[metrics[n]["Model_KB"] for n in MODEL_NAMES], y=MODEL_NAMES, orientation="h", marker=dict(color=[MODEL_COLORS[n] for n in MODEL_NAMES], opacity=0.85), text=[f"{metrics[n]['Model_KB']:.0f} KB" for n in MODEL_NAMES], textposition="outside", textfont=dict(size=10,color="#D1FAE5"), hovertemplate="%{y}<br>%{x:.0f} KB<extra></extra>"))
         fig2.update_layout(**PLOT_LAYOUT, height=280, showlegend=False)
         fig2.update_xaxes(**X_AXIS_LAYOUT, type="log", title="Size (KB) — log scale")
         fig2.update_yaxes(**Y_AXIS_LAYOUT)
         st.plotly_chart(fig2, use_container_width=True)
 
-        st.markdown("""
-        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:1.2rem;margin-top:0.5rem;box-shadow:0 2px 4px rgba(15, 23, 42, 0.02)">
-          <div style="font-family:'Syne',sans-serif;font-weight:700;color:#0F172A;margin-bottom:0.7rem">📱 Deployment Verdict</div>
-          <div style="margin-bottom:0.4rem"><span class="badge badge-lr">Linear Regression</span> <span style="color:#10B981;font-size:0.8rem;font-weight:600"> ← Recommended</span></div>
-          <div style="color:#475569;font-size:0.8rem;margin-top:0.5rem;line-height:1.6">0.9 KB serialized · no runtime deps · fast inference · R²=0.77 · interpretable coefficients</div>
-        </div>""", unsafe_allow_html=True)
+        st.markdown('<div style="background:rgba(5, 14, 23, 0.96);border:1px solid rgba(16, 185, 129, 0.24);border-radius:14px;padding:1.4rem;margin-top:0.5rem;box-shadow:0 12px 28px rgba(16, 185, 129, 0.08)">\n          <div style="font-family:\'Orbitron\',sans-serif;font-weight:700;color:#D1FAE5;margin-bottom:0.7rem">📱 Deployment Verdict</div>\n          <div style="margin-bottom:0.4rem"><span class="badge badge-lr">Linear Regression</span> <span style="color:#A7F3D0;font-size:0.8rem;font-weight:600"> ← Recommended</span></div>\n          <div style="color:#94A3B8;font-size:0.8rem;margin-top:0.5rem;line-height:1.6">0.9 KB serialized · no runtime deps · fast inference · R²=0.77 · interpretable coefficients</div>\n        </div>', unsafe_allow_html=True)
 
 # ╔═══════════════════════════════════════════════════════════╗
 # ║  PAGE: LIVE PREDICTOR                                     ║
@@ -657,7 +724,7 @@ elif page == "Live Predictor":
             grid_status = grid_col.selectbox("Grid Status",["Normal", "Load Shedding", "Blackout"])
             voltage = volt_col.number_input("Voltage (V)", value=220.0)
 
-        st.markdown("<p style='font-weight:600; color:#334155; margin-top:1rem;'>Historical Lags (kWh)</p>", unsafe_allow_html=True)
+        st.markdown("<p style='font-weight:600; color:#D1FAE5; margin-top:1rem;'>Historical Lags (kWh)</p>", unsafe_allow_html=True)
         with st.container(border=True):
             r1, r2, r3, r4 = st.columns(4)
             l1 = r1.number_input("1h ago", value=1.5, step=0.1)
@@ -714,12 +781,12 @@ elif page == "Live Predictor":
                         
                     pred_actual = max(0, pred_actual) # Cap negative values
                     
-                    st.success("Feature mapping and prediction successful!")
+                    st.markdown('<div class="dialog-box"><p><strong>Feature mapping and prediction successful!</strong></p></div>', unsafe_allow_html=True)
                     st.markdown(f"""
-                    <div style="background:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:2.5rem 1rem;text-align:center;box-shadow:0 4px 10px rgba(59, 130, 246, 0.1)">
-                      <div style="color:#64748B;font-family:'DM Mono',monospace;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em">Predicted Consumption</div>
-                      <div style="font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:#2563EB;margin:0.5rem 0;line-height:1">{pred_actual:.3f} <span style="font-size:1.5rem">kWh</span></div>
-                      <div style="color:#475569;font-size:0.9rem;">Model: Linear Regression</div>
+                    <div style="background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(3, 9, 15, 0.98)); border:1px solid rgba(16, 185, 129, 0.24); border-radius:18px; padding:2.2rem 1rem; text-align:center; box-shadow:0 15px 36px rgba(16, 185, 129, 0.16)">
+                      <div style="color:#A7F3D0; font-family:'Orbitron',sans-serif; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.12em;">Predicted Consumption</div>
+                      <div style="font-family:'Orbitron',sans-serif; font-size:3.6rem; font-weight:900; color:#D1FAE5; margin:0.5rem 0; line-height:1">{pred_actual:.3f} <span style="font-size:1.4rem; color:#94A3B8">kWh</span></div>
+                      <div style="color:#94A3B8; font-size:0.9rem;">Model: Linear Regression</div>
                     </div>""", unsafe_allow_html=True)
                     
                 except Exception as e:
@@ -814,7 +881,7 @@ elif page == "Key Findings":
             ("LSTM", "badge-lstm", "Deep learning benchmark. R²=0.66 — underperforms simpler models on this dataset. Requires TFLite conversion for mobile."),
         ]
         for nm, cls, text in conclusions:
-            st.markdown(f'<div class="model-rank-card"><span class="badge {cls}">{nm}</span><p style="color:#64748B;font-size:0.83rem;margin-top:0.5rem;line-height:1.55">{text}</p></div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="model-rank-card"><span class="badge {cls}">{nm}</span><p style="color:#D1FAE5;font-size:0.83rem;margin-top:0.5rem;line-height:1.55">{text}</p></div>', unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="section-title">Final Recommendations</div>', unsafe_allow_html=True)
@@ -830,21 +897,21 @@ elif page == "Key Findings":
             st.markdown(f"""
             <div class="metric-card" style="text-align:left">
               <div style="font-size:1.5rem">{icon}</div>
-              <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#64748B;text-transform:uppercase;letter-spacing:0.06em;margin-top:0.5rem">{label}</div>
-              <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:{color};margin-top:0.2rem">{model}</div>
-              <div style="font-size:0.75rem;color:#94A3B8;margin-top:0.2rem">{note}</div>
+              <div style="font-family:'Inter',sans-serif;font-size:0.65rem;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;margin-top:0.5rem">{label}</div>
+              <div style="font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:700;color:{color};margin-top:0.2rem">{model}</div>
+              <div style="font-size:0.75rem;color:#D1FAE5;margin-top:0.2rem">{note}</div>
             </div>""", unsafe_allow_html=True)
 
     st.markdown("<br><br>", unsafe_allow_html=True)
     st.markdown("""
-    <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:12px;padding:1.8rem 2rem;text-align:center;box-shadow:0 2px 4px rgba(15, 23, 42, 0.02)">
-      <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#0F172A;margin-bottom:0.5rem">
+    <div style="background:linear-gradient(180deg, rgba(5, 14, 23, 0.94), rgba(2, 8, 12, 0.98));border:1px solid rgba(16, 185, 129, 0.22);border-radius:16px;padding:1.8rem 2rem;text-align:center;box-shadow:0 14px 32px rgba(16, 185, 129, 0.10)">
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:700;color:#D1FAE5;margin-bottom:0.5rem">
         Low-Complexity Models for Smart Electricity Consumption Prediction Using Smart Meter Data
       </div>
-      <div style="color:#475569;font-size:0.85rem">
+      <div style="color:#A7F3D0;font-size:0.85rem">
         Federal University of Technology Akure (FUTA) · Final Year Project · John · Akure, Nigeria
       </div>
-      <div style="color:#94A3B8;font-family:'DM Mono',monospace;font-size:0.72rem;margin-top:0.7rem">
+      <div style="color:#94A3B8;font-family:'Inter',sans-serif;font-size:0.72rem;margin-top:0.7rem">
         Dataset: Jan 2024 – Sep 2025 · 15,000 readings · 5 models evaluated · Best: Linear Regression
       </div>
     </div>
